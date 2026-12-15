@@ -1,15 +1,12 @@
 # Remeber to use the guide on server_debugging repo for deployment
 # Remeber to use the guide on server_debugging repo for deployment
-# Remeber to use the guide on server_debugging repo for deployment
-# Remeber to use the guide on server_debugging repo for deployment
-# Remeber to use the guide on server_debugging repo for deployment
 
 <h3 align="center">
 Burraq CRM
 </h3>
 
 
-## Development(Local Setup)
+## For Running Already setup project. POV: use ```Local Setup``` for freshly new setup
 1. Visit the github repo where sample .env file was stored else use the .env.dev
 2. Do not forget to add value of following keys in .env file
 ```
@@ -33,6 +30,7 @@ php artisan serve --port=8080
 ```
 npm run watch
 ```
+
 ## Docker Support
 Run following commands for docker setup
 ```
@@ -59,61 +57,51 @@ ftp_live_deployment.burraq_crm.yml
 6. All php related dates or carbon classes is in ```LyskillsCarbon```
 7. main menu nav bar of admin is stored in ```sidebar_menu.blade.php```
 
-```
-8. Checkout storage on server
-```
-
-df -hi
-
-```
 9. cloudflare setup for extra security
 [Todo list after registeration](./cloudflare.todo.md)
 
-## Local Setup (For Development)
+## Local Setup (First Development setup)
+```Install php 8.1 and node: 20.80.1```
+You may install nvm use below mentioned guide. 
+
 1. install xampp (Required PHP version -> 8.1) [Download Link](https://downloadsapachefriends.global.ssl.fastly.net/7.4.30/xampp-windows-x64-7.4.30-1-VC15-installer.exe?from_af=true)
-2. download node from https://github.com/coreybutler/nvm-windows/releases and use 20.0
-2. Copy
-
-file and change the DB connection
-
-1. Create a database <b>db</b>
-2. You need to follow of either mentioned path
-    1. One
-        1. run
-            1. db.sql
-            2. <b>user_ann_models.sql</b>
-               file locally. These files are avaiable in the source code, path /
-        2. Add primary key manually in every table or create a alter query and try changing table name and primary key column
-    2. Second
-        1. php artisan migrate
-        2. Get dump from someone else and upload
+2. download node from https://github.com/coreybutler/nvm-windows/releases and use 20.80.1
+   
+1. Update these keys in .env file 
+```
+DB_TESTING_DATABASE
+```
+```
+DB_Laravel
+```
+and create databases manually
 3. Create following folders
-```
 
 ```
-mkdir -p /home/nomiburraq_crm/public_html/storage/app
-mkdir -p /home/nomiburraq_crm/public_html/storage/framework/cache
-mkdir -p /home/nomiburraq_crm/public_html/storage/framework/sessions
-mkdir -p /home/nomiburraq_crm/public_html/storage/framework/views
-mkdir -p /home/nomiburraq_crm/public_html/storage/logs
+mkdir -p storage/app
+mkdir -p storage/framework/cache
+mkdir -p storage/framework/sessions
+mkdir -p storage/framework/views
+mkdir -p storage/logs
+mkdir -p bootstrap/cache
 ```
 4. Run
 ```
-
 composer install
-
 ```
 5. Run
 ```
-
 npm install
-
 ```
-6. Finally😍😍😍 Run
+POV: Make sure env file is key has been deleted at first try. You can run ```php artisan key:generate``` for new key. session_key should be setup to ```.localhost```
+6. Run migrations
+```
+php artisan migrate
 ```
 
+8. Finally
+```
 php artisan serve --port=8081
-
 ```
 
 
@@ -130,10 +118,6 @@ This guide provides step-by-step instructions for deploying the **burraq_crm** L
     ```bash
     php -v
     ```
-
-
-
-
 
 2. **Composer**: Install Composer and verify its version.
     ```bash
